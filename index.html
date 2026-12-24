@@ -102,6 +102,15 @@ input{height:46px;border:1px solid #C9D3CD;border-radius:12px;padding:0 14px;fon
 .hero>*{position:relative;z-index:1}
 .hello{text-align:center;font-family:Lalezar,Tajawal,sans-serif;font-size:24px;line-height:1.2;margin:0 16px 2px}
 .hello small{display:block;font-family:Tajawal,sans-serif;font-size:13px;font-weight:500;color:#D7EBDF;margin:2px 0 12px}
+#app{position:relative}
+.scroll{padding-bottom:96px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.scroll.full{padding:0 0 96px;gap:0}
+.inner{padding:16px;display:flex;flex-direction:column;gap:14px}
+.nav{position:absolute;left:14px;right:14px;bottom:10px;margin:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px)}
+.hs{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-padding:0 16px}
+.hs>*{scroll-snap-align:start}
+.hero{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -142,12 +151,12 @@ function ocard(o) {
 }
 function owner() {
   var wait = OO.filter(function (o) { return !S.oconf[o.no]; }).length;
-  var h = '<div class="g hero" style="padding-bottom:18px"><div class="topbar"><div style="display:flex;align-items:center;gap:12px">' + logo(52) + '<div><div style="font-family:Lalezar,Tajawal,sans-serif;font-size:22px;line-height:1.1">سوبر ماركت دحباش</div><div style="font-size:12px;color:#D7EBDF">آخر تحديث من آتوم: من دقيقة</div></div></div><span class="pill" style="background:#F2B705;color:#17211C;font-size:12px">المالك</span></div>';
+  var h = '<div class="scroll full"><div class="g hero" style="padding-bottom:18px"><div class="topbar"><div style="display:flex;align-items:center;gap:12px">' + logo(52) + '<div><div style="font-family:Lalezar,Tajawal,sans-serif;font-size:22px;line-height:1.1">سوبر ماركت دحباش</div><div style="font-size:12px;color:#D7EBDF">آخر تحديث من آتوم: من دقيقة</div></div></div><span class="pill" style="background:#F2B705;color:#17211C;font-size:12px">المالك</span></div>';
   if (S.tab === 'home') {
     var mx = 1480;
     h += '<div style="margin:4px 16px 0;background:#fff;color:#17211C;border-radius:20px;padding:16px;box-shadow:0 8px 22px rgba(0,0,0,.18)"><div class="row"><div><div class="mut">مبيعات اليوم</div><div style="font-family:Lalezar,Tajawal,sans-serif;font-size:40px;line-height:1.1;color:#0F5132">$1,240</div></div><div style="text-align:left"><div class="mut">ربح اليوم</div><div class="b" style="font-size:20px">$186</div><div class="mut" style="font-size:12px">86 فاتورة</div></div></div><div style="display:flex;align-items:flex-end;gap:8px;height:74px;margin-top:12px">' + WEEK.map(function (d, i) { return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#4B5A52"><div style="width:100%;height:' + Math.round(d[1] / mx * 52) + 'px;border-radius:6px 6px 2px 2px;background:' + (i === 6 ? '#F2B705' : '#CFE6D8') + '"></div>' + d[0] + '</div>'; }).join('') + '</div><div class="mut" style="font-size:12px;margin-top:4px">مبيعات آخر 7 أيام</div></div>';
   }
-  h += '</div><div class="scroll">';
+  h += '</div><div class="inner">';
   if (S.tab === 'home') {
     h += '<div class="grid2">' + [['مبيعات الشهر','$28,600','#D9F2D5'],['ربح الشهر','$4,150','#FFEFC2'],['ديون عالزباين','$1,820','#FFDCCB'],['ديون للموردين','$3,400','#E4E9F7']].map(function (x) { return '<div class="card" style="padding:14px;gap:4px;background:' + x[2] + '"><div style="font-size:13px;font-weight:700">' + x[0] + '</div><div style="font-family:Lalezar,Tajawal,sans-serif;font-size:26px;line-height:1.1">' + x[1] + '</div></div>'; }).join('') + '</div>';
     h += '<div class="sec"><span>طلبات أونلاين</span><button data-tab="orders">شوف الكل</button></div>' + (wait ? OO.filter(function (o) { return !S.oconf[o.no]; }).slice(0, 1).map(ocard).join('') : '<div class="card mut" style="text-align:center">كل الطلبات تأكّدت</div>');
@@ -164,7 +173,7 @@ function owner() {
     h += deb('ديون عالزباين', '$1,820', '#FFDCCB', [['أبو أحمد','12/12','$640'],['أم خالد','20/12','$410'],['محل الحلاق','3/12','$520'],['بيت الحاج سمير','18/12','$250']]);
     h += deb('ديون للموردين', '$3,400', '#E4E9F7', [['شركة الألبان','15/12','$1,450'],['موزّع المثلّجات','10/12','$1,200'],['مورّد المنظّفات','1/12','$750']]);
   }
-  return h + '</div><div class="nav">' + [['home','الرئيسية','store'],['orders','الطلبات','bag'],['stock','المواد','grid'],['debts','الديون','wallet']].map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '" style="position:relative">' + ic(t[2]) + t[1] + (t[0] === 'orders' && wait ? '<span class="badge" style="left:auto;right:18px;top:4px">' + wait + '</span>' : '') + '</button>'; }).join('') + '</div>';
+  return h + '</div></div><div class="nav">' + [['home','الرئيسية','store'],['orders','الطلبات','bag'],['stock','المواد','grid'],['debts','الديون','wallet']].map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '" style="position:relative">' + ic(t[2]) + t[1] + (t[0] === 'orders' && wait ? '<span class="badge" style="left:auto;right:18px;top:4px">' + wait + '</span>' : '') + '</button>'; }).join('') + '</div>';
 }
 
 var CATS = [['cheese','أجبان','kashkaval.webp','#FFEFC2',''],['snack','مقبّلات مثلّجة','puffs.jpg','#FFDCCB','ph'],['veg','خضرة مثلّجة','peas.webp','#D9F2D5','']];
@@ -197,12 +206,12 @@ function customer() {
   if (S.screen === 'cat') {
     h = bar('كل المواد', c, true) + '<div class="cats">' + [['all','الكل']].concat(CATS).map(function (x) { return '<button data-cat="' + x[0] + '" class="' + (S.cat === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div><div class="scroll" style="padding-top:4px"><div class="grid">' + P.filter(function (a) { return S.cat === 'all' || a.cat === S.cat; }).map(pcard).join('') + '</div></div>';
   } else if (S.ctab === 'store') {
-    h = '<div class="g hero"><div class="topbar" style="padding-bottom:0"><div style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700"><span class="icb" style="width:24px">' + ic('pin') + '</span>طرابلس</div>' + cartBtn(c) + '</div><div style="display:flex;justify-content:center;margin:-6px 0 12px">' + logo(84) + '</div><div class="hello" style="margin-bottom:12px">شو ناقصكم اليوم؟</div><div class="search">' + ic('search') + '<input type="text" placeholder="دوّروا بكل الأقسام" aria-label="دوّروا بكل الأقسام">' + ic('code') + '</div></div><div class="scroll">';
+    h = '<div class="scroll full"><div class="g hero"><div class="topbar" style="padding-bottom:0"><div style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700"><span class="icb" style="width:24px">' + ic('pin') + '</span>طرابلس</div>' + cartBtn(c) + '</div><div style="display:flex;justify-content:center;margin:-6px 0 12px">' + logo(84) + '</div><div class="hello" style="margin-bottom:12px">شو ناقصكم اليوم؟</div><div class="search">' + ic('search') + '<input type="text" placeholder="دوّروا بكل الأقسام" aria-label="دوّروا بكل الأقسام">' + ic('code') + '</div></div><div class="inner">';
     h += '<div class="card" style="gap:14px"><div class="inf">' + ic('store') + '<span>سوبر ماركت دحباش<small style="color:#0F5132">مفتوح هلّق</small></span></div><div class="inf">' + ic('truck') + '<span>توصيل لباب البيت<small>[وقت التوصيل]</small></span></div><div class="inf">' + ic('clock') + '<span>استلام من المحل<small>[وقت التحضير]</small></span></div></div>';
     h += '<div class="hs"><button class="banner" data-open="cheese" style="background:#F2B705;color:#17211C"><span>أجبان وألبان<br><small>شوفوا القسم</small></span><img src="img/kashkaval.webp" alt=""></button><button class="banner" data-open="veg" style="background:#0F5132"><span>خضرة مثلّجة<br><small>شوفوا القسم</small></span><img src="img/peas.webp" alt=""></button><button class="banner" data-open="snack" style="background:#B4472A"><span>مقبّلات جاهزة<br><small>شوفوا القسم</small></span><img class="ph" src="img/puffs.jpg" alt=""></button></div>';
     h += '<div class="sec"><span>مختارات</span><button data-open="all">شوفوا الكل</button></div><div class="hs">' + P.slice(0, 5).map(pcard).join('') + '</div>';
     h += '<div class="sec"><span>وصل جديد</span><button data-open="all">شوفوا الكل</button></div><div class="hs">' + P.slice(5).concat(P.slice(2, 4)).map(pcard).join('') + '</div>';
-    h += '<div class="sec"><span>تسوّقوا حسب القسم</span></div><div class="hs">' + CATS.map(tile).join('') + '</div></div>';
+    h += '<div class="sec"><span>تسوّقوا حسب القسم</span></div><div class="hs">' + CATS.map(tile).join('') + '</div></div></div>';
   } else if (S.ctab === 'cats') {
     h = bar('الأقسام', c, false) + '<div class="scroll"><div class="grid3">' + CATS.map(tile).join('') + '</div></div>';
   } else if (S.ctab === 'orders') {
