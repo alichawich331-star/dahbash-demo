@@ -111,6 +111,16 @@ input{height:46px;border:1px solid #C9D3CD;border-radius:12px;padding:0 14px;fon
 .hs{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-padding:0 16px}
 .hs>*{scroll-snap-align:start}
 .hero{flex-shrink:0}
+.lang{height:36px;min-width:44px;padding:0 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:800}
+.banner,.lrow,.pay{text-align:start}
+[dir=ltr] .banner img{left:auto;right:-14px;transform:translateY(-50%) rotate(10deg)}
+[dir=ltr] .banner img.ph{right:10px}
+[dir=ltr] .rp{left:auto;right:6px}
+[dir=ltr] .outp{right:auto;left:6px}
+[dir=ltr] .badge{left:auto;right:2px}
+[dir=ltr] .icb[data-go=tabs] svg{transform:scaleX(-1)}
+[dir=ltr] .hero:before{left:auto;right:-95px}
+[dir=ltr] .hero:after{right:auto;left:-40px}
 </style>
 </head>
 <body>
@@ -124,7 +134,7 @@ input{height:46px;border:1px solid #C9D3CD;border-radius:12px;padding:0 14px;fon
 </div>
 <script>
 var RATE = 89500;
-var S = { view: 'customer', tab: 'home', cat: 'all', cart: {}, screen: 'tabs', ctab: 'store', pay: 'cash', oconf: {}, orders: [], ost: 'prog', last: null };
+var S = { view: 'customer', tab: 'home', cat: 'all', lang: 'ar', cart: {}, screen: 'tabs', ctab: 'store', pay: 'cash', oconf: {}, orders: [], ost: 'prog', last: null };
 var P = [
   { id: 1, name: 'أصابع موزاريلا بالكعك', cat: 'snack', p: 4.5, stock: 22, img: 'mozzarella' },
   { id: 2, name: 'جبنة شيدر شرحات', cat: 'cheese', p: 3.75, stock: 18, img: 'cheddar' },
@@ -143,18 +153,22 @@ function cartInfo() {
   P.forEach(function (a) { var q = S.cart[a.id] || 0; if (q) { count += q; sum += q * a.p; lines += '<div class="row" style="font-size:14px"><span>' + q + ' × ' + a.name + '</span><span class="b">' + usd(q * a.p) + '</span></div>'; } });
   return { count: count, sum: sum, lines: lines };
 }
+var EN = {"تطبيق الزباين":"Customer app","تطبيق المالك":"Owner app","شكل تجربة · الأرقام والأسعار مش حقيقية":"Demo look · numbers and prices are not real","أصابع موزاريلا بالكعك":"Mozzarella sticks","جبنة شيدر شرحات":"Cheddar slices","جبنة قشقوان 300 غ":"Kashkaval cheese 300 g","فطائر جبنة 300 غ، 10 قطع":"Cheese puffs 300 g, 10 pcs","رقاقات جبنة 300 غ، 12 قطعة":"Cheese rolls 300 g, 12 pcs","بطاطا ودجز بابريكا":"Paprika potato wedges","كزبرة مفرومة 200 غ":"Chopped coriander 200 g","بامية صغيرة 400 غ":"Fine okra 400 g","بازيلا خضراء صغيرة 400 غ":"Fine green peas 400 g","ل.ل":"LL","أم خالد":"Um Khaled","بيت الحاج سمير":"Hajj Samir","أبو أحمد":"Abu Ahmad","محل الحلاق":"The barber shop","شركة الألبان":"Dairy company","موزّع المثلّجات":"Frozen goods distributor","مورّد المنظّفات":"Detergents supplier","مدفوع بـ Whish":"Paid by Whish","كاش عند الاستلام":"Cash on delivery","طلب #":"Order #"," مواد · ":" items · ","تأكّد · دخل على آتوم":"Confirmed · in Atom","جديد · انطبع":"New · printed","أكّد الطلب":"Confirm order","سوبر ماركت دحباش":"Dahbash Supermarket","آخر تحديث من آتوم: من دقيقة":"Last update from Atom: 1 minute ago",">المالك<":">Owner<","مبيعات اليوم":"Today's sales","ربح اليوم":"Today's profit"," فاتورة":" invoices","مبيعات آخر 7 أيام":"Sales, last 7 days","مبيعات الشهر":"Sales this month","ربح الشهر":"Profit this month","ديون عالزباين":"Customers owe","ديون للموردين":"Owed to suppliers","طلبات أونلاين":"Online orders","شوف الكل":"See all","كل الطلبات تأكّدت":"All orders are confirmed","مواد قرّبت تخلص":"Running low","خالص":"Sold out","الطلب بيرنّ وبينطبع لحالو عند الكاشير. بكبسة \"أكّد الطلب\" بيدخل على آتوم والزبون بيشوف إنو تأكّد.":"A new order rings and prints by itself at the cashier. One tap on \"Confirm order\" puts it into Atom and the customer sees it is confirmed.","اسم المادة أو الباركود":"Item name or barcode","دوّر على مادة":"Search for an item"," قطعة":" pcs","آخر دفعة: ":"Last payment: ","الرئيسية":"Home","الطلبات":"Orders","المواد":"Items","الديون":"Debts","أجبان وألبان":"Cheese & dairy","أجبان":"Cheese","مقبّلات مثلّجة":"Frozen snacks","خضرة مثلّجة":"Frozen vegetables","مقبّلات جاهزة":"Ready snacks","زيدوا وحدة":"Add one","نقّصوا وحدة":"Remove one","زيدوا عالسلة":"Add to cart","السلة والدفع":"Cart & payment","السلة فاضية":"Your cart is empty","السلة":"Cart","رجعة عالمحل":"Back to the store","رجعة":"Back","زيدوا مواد من المحل وارجعوا لهون.":"Add items from the store, then come back here.",">طلبكم<":">Your order<","'طلبكم'":"'Your order'","المجموع":"Total","الاسم":"Name","رقم التلفون":"Phone number","العنوان":"Address","كيف بدّكم تدفعوا؟":"How would you like to pay?","بتدفعوا وقت يوصل الطلب":"Pay when the order arrives","بتدفعوا هلّق من تطبيق Whish":"Pay now from the Whish app","ادفعوا ":"Pay "," بـ Whish":" with Whish","أكّدوا الطلب":"Place order","وصل طلبكم للمحل":"The store got your order","عم يجهّزوه هلّق. بس يتأكّد بيوصلكم إشعار.":"They are preparing it now. You'll get a notification once it is confirmed.","رقم الطلب":"Order number","الدفع":"Payment","كل المواد":"All items","الكل":"All","طرابلس":"Tripoli","شو ناقصكم اليوم؟":"What do you need today?","دوّروا بكل الأقسام":"Search all categories","مفتوح هلّق":"Open now","توصيل لباب البيت":"Home delivery","وقت التوصيل":"delivery time","استلام من المحل":"Pickup from the store","وقت التحضير":"preparation time","شوفوا القسم":"Shop now","مختارات":"Featured","شوفوا الكل":"See all","وصل جديد":"Recently added","تسوّقوا حسب القسم":"Shop by category","الأقسام":"Categories","طلباتي":"My orders","قيد التحضير":"In progress","خلصت":"Completed","ملغية":"Cancelled","عم يتجهّز":"Preparing","ما في طلبات هون":"No orders here","أهلا فيكم":"Welcome","حسابي":"Account","عنواني":"My address","المفضّلة":"Wish list","حكينا":"Contact us","عن المحل":"About us","تسجيل خروج":"Logout","المحل":"Store","المزيد":"More","text-align:left":"text-align:right","<span class=\"mut\">‹</span>":"<span class=\"mut\">›</span>"};
+var ENK = Object.keys(EN).sort(function (a, b) { return b.length - a.length; });
+function tr(h) { if (S.lang !== 'en') return h; h = h.replace(/باقي (\d+)/g, '$1 left'); ENK.forEach(function (k) { h = h.split(k).join(EN[k]); }); return h; }
+function langBtn() { return '<button class="lang" data-lang="1" aria-label="Language">' + (S.lang === 'en' ? 'عربي' : 'EN') + '</button>'; }
 var OO = [{ no: 1041, who: 'أم خالد', n: 6, sum: 23.5, how: 'مدفوع بـ Whish' }, { no: 1040, who: 'بيت الحاج سمير', n: 11, sum: 41, how: 'كاش عند الاستلام' }, { no: 1039, who: 'أبو أحمد', n: 4, sum: 12.75, how: 'كاش عند الاستلام' }];
-var WEEK = [['س', 980], ['ح', 1120], ['ن', 860], ['ث', 1310], ['ر', 1050], ['خ', 1480], ['ج', 1240]];
+var WEEK = [['س', 980, 'Sa'], ['ح', 1120, 'Su'], ['ن', 860, 'Mo'], ['ث', 1310, 'Tu'], ['ر', 1050, 'We'], ['خ', 1480, 'Th'], ['ج', 1240, 'Fr']];
 function ocard(o) {
   var ok = S.oconf[o.no];
   return '<div class="card" style="gap:12px"><div class="row b"><span>طلب #' + o.no + ' · ' + o.who + '</span><span>' + usd(o.sum) + '</span></div><div class="row mut"><span>' + o.n + ' مواد · ' + o.how + '</span>' + (ok ? '<span class="pill" style="background:#E6F2EB;color:#0F5132;font-size:12px">تأكّد · دخل على آتوم</span>' : '<span class="pill" style="background:#FFF4E5;color:#8A2C0D;font-size:12px">جديد · انطبع</span>') + '</div>' + (ok ? '' : '<button class="big" style="height:48px" data-conf="' + o.no + '">أكّد الطلب</button>') + '</div>';
 }
 function owner() {
   var wait = OO.filter(function (o) { return !S.oconf[o.no]; }).length;
-  var h = '<div class="scroll full"><div class="g hero" style="padding-bottom:18px"><div class="topbar"><div style="display:flex;align-items:center;gap:12px">' + logo(52) + '<div><div style="font-family:Lalezar,Tajawal,sans-serif;font-size:22px;line-height:1.1">سوبر ماركت دحباش</div><div style="font-size:12px;color:#D7EBDF">آخر تحديث من آتوم: من دقيقة</div></div></div><span class="pill" style="background:#F2B705;color:#17211C;font-size:12px">المالك</span></div>';
+  var h = '<div class="scroll full"><div class="g hero" style="padding-bottom:18px"><div class="topbar"><div style="display:flex;align-items:center;gap:12px">' + logo(52) + '<div><div style="font-family:Lalezar,Tajawal,sans-serif;font-size:22px;line-height:1.1">سوبر ماركت دحباش</div><div style="font-size:12px;color:#D7EBDF">آخر تحديث من آتوم: من دقيقة</div></div></div><div style="display:flex;align-items:center;gap:8px">' + langBtn() + '<span class="pill" style="background:#F2B705;color:#17211C;font-size:12px">المالك</span></div></div>';
   if (S.tab === 'home') {
     var mx = 1480;
-    h += '<div style="margin:4px 16px 0;background:#fff;color:#17211C;border-radius:20px;padding:16px;box-shadow:0 8px 22px rgba(0,0,0,.18)"><div class="row"><div><div class="mut">مبيعات اليوم</div><div style="font-family:Lalezar,Tajawal,sans-serif;font-size:40px;line-height:1.1;color:#0F5132">$1,240</div></div><div style="text-align:left"><div class="mut">ربح اليوم</div><div class="b" style="font-size:20px">$186</div><div class="mut" style="font-size:12px">86 فاتورة</div></div></div><div style="display:flex;align-items:flex-end;gap:8px;height:74px;margin-top:12px">' + WEEK.map(function (d, i) { return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#4B5A52"><div style="width:100%;height:' + Math.round(d[1] / mx * 52) + 'px;border-radius:6px 6px 2px 2px;background:' + (i === 6 ? '#F2B705' : '#CFE6D8') + '"></div>' + d[0] + '</div>'; }).join('') + '</div><div class="mut" style="font-size:12px;margin-top:4px">مبيعات آخر 7 أيام</div></div>';
+    h += '<div style="margin:4px 16px 0;background:#fff;color:#17211C;border-radius:20px;padding:16px;box-shadow:0 8px 22px rgba(0,0,0,.18)"><div class="row"><div><div class="mut">مبيعات اليوم</div><div style="font-family:Lalezar,Tajawal,sans-serif;font-size:40px;line-height:1.1;color:#0F5132">$1,240</div></div><div style="text-align:left"><div class="mut">ربح اليوم</div><div class="b" style="font-size:20px">$186</div><div class="mut" style="font-size:12px">86 فاتورة</div></div></div><div style="display:flex;align-items:flex-end;gap:8px;height:74px;margin-top:12px">' + WEEK.map(function (d, i) { return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#4B5A52"><div style="width:100%;height:' + Math.round(d[1] / mx * 52) + 'px;border-radius:6px 6px 2px 2px;background:' + (i === 6 ? '#F2B705' : '#CFE6D8') + '"></div>' + (S.lang === 'en' ? d[2] : d[0]) + '</div>'; }).join('') + '</div><div class="mut" style="font-size:12px;margin-top:4px">مبيعات آخر 7 أيام</div></div>';
   }
   h += '</div><div class="inner">';
   if (S.tab === 'home') {
@@ -186,7 +200,7 @@ function pcard(a) {
   var ctl = !a.stock ? '<span class="outp">خالص</span>' : q ? '<div class="qty"><button data-add="' + a.id + '" aria-label="زيدوا وحدة">+</button><span>' + q + '</span><button data-less="' + a.id + '" aria-label="نقّصوا وحدة">−</button></div>' : '<button class="rp" data-add="' + a.id + '" aria-label="زيدوا عالسلة">+</button>';
   return '<div class="pc"><div class="pimg"><img src="img/' + a.img + '.jpg" alt="' + a.name + '">' + ctl + '</div><div class="pp">' + usd(a.p) + '</div><div class="pn">' + a.name + '</div><div class="mut" style="font-size:11px">' + lbp(a.p) + '</div></div>';
 }
-function cartBtn(c) { return '<button class="icb" data-go="pay" aria-label="السلة">' + ic('cart') + (c.count ? '<span class="badge">' + c.count + '</span>' : '') + '</button>'; }
+function cartBtn(c) { return '<div style="display:flex;align-items:center;gap:2px">' + langBtn() + '<button class="icb" data-go="pay" aria-label="السلة">' + ic('cart') + (c.count ? '<span class="badge">' + c.count + '</span>' : '') + '</button></div>'; }
 function bar(title, c, back) { return '<div class="g topbar">' + (back ? '<button class="icb" data-go="tabs" aria-label="رجعة">' + ic('back') + '</button>' : '') + '<div style="flex:1;font-size:19px;font-weight:800">' + title + '</div>' + cartBtn(c) + '</div>'; }
 function customer() {
   var c = cartInfo(), h = '';
@@ -224,7 +238,10 @@ function customer() {
 }
 function render() {
   var pos = [].map.call(document.querySelectorAll('.scroll,.hs'), function (e) { return [e.scrollTop, e.scrollLeft]; });
-  document.getElementById('app').innerHTML = S.view === 'owner' ? owner() : customer();
+  document.getElementById('app').innerHTML = tr(S.view === 'owner' ? owner() : customer());
+  var en = S.lang === 'en'; document.documentElement.lang = en ? 'en' : 'ar'; document.documentElement.dir = en ? 'ltr' : 'rtl';
+  document.getElementById('swC').textContent = en ? 'Customer app' : 'تطبيق الزباين'; document.getElementById('swO').textContent = en ? 'Owner app' : 'تطبيق المالك';
+  document.getElementById('demo').textContent = en ? 'Demo look · numbers and prices are not real' : 'شكل تجربة · الأرقام والأسعار مش حقيقية';
   document.getElementById('swO').className = S.view === 'owner' ? 'on' : '';
   document.getElementById('swC').className = S.view === 'customer' ? 'on' : '';
   if (S.keepScroll) [].forEach.call(document.querySelectorAll('.scroll,.hs'), function (e, i) { if (pos[i]) { e.scrollTop = pos[i][0]; e.scrollLeft = pos[i][1]; } });
@@ -234,7 +251,8 @@ document.getElementById('swO').onclick = function () { S.view = 'owner'; render(
 document.getElementById('swC').onclick = function () { S.view = 'customer'; render(); };
 document.getElementById('app').addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
-  if (d.tab) S.tab = d.tab;
+  if (d.lang) { S.lang = S.lang === 'en' ? 'ar' : 'en'; S.keepScroll = true; }
+  else if (d.tab) S.tab = d.tab;
   else if (d.conf) { S.oconf[d.conf] = true; S.keepScroll = true; }
   else if (d.ctab) { S.ctab = d.ctab; S.screen = 'tabs'; }
   else if (d.open) { S.cat = d.open; S.screen = 'cat'; }
